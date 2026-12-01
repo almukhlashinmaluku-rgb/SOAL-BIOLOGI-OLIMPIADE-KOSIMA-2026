@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT Olimpiade Biologi SMP — KOSIMA 2026 (35 Soal)</title>
+    <style>
+        :root {
+            --primary: #166534;
+            --primary-light: #16a34a;
+            --bg: #f0fdf4;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #bbf7d0;
+            --success: #15803d;
+            --warning: #eab308;
+            --danger: #dc2626;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; background-color: var(--bg); color: var(--text); }
+        header {
+            background: linear-gradient(135deg, #14532d, #15803d);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(20, 83, 45, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        header h1 { margin: 0; font-size: 1.1rem; }
+        .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .violation-badge {
+            background: rgba(15, 23, 42, 0.85);
+            color: #fef08a;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid rgba(254, 240, 138, 0.4);
+        }
+        .timer-box {
+            background: rgba(255,255,255,0.18);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Form Identitas Awal */
+        .login-wrapper {
+            max-width: 520px;
+            margin: 36px auto;
+            padding: 0 15px;
+        }
+        .login-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 6px 20px rgba(22, 101, 52, 0.1);
+            border-top: 5px solid var(--primary);
+        }
+        .login-card h2 { margin: 0 0 6px 0; color: var(--primary); font-size: 1.35rem; }
+        .login-sub { margin: 0 0 20px 0; color: #475569; font-size: 0.92rem; line-height: 1.5; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+            color: #1e293b;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            background: #fff;
+            color: var(--text);
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+        .rules-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            font-size: 0.86rem;
+            color: #334155;
+        }
+        .rules-box ul { margin: 6px 0 0 0; padding-left: 18px; line-height: 1.55; }
+        .btn-start {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 13px;
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .btn-start:hover { background: var(--primary-light); }
+        .error-text {
+            color: var(--danger);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        /* Area Ujian */
+        .exam-wrapper { display: none; }
+        .participant-bar {
+            max-width: 1200px;
+            margin: 16px auto 0 auto;
+            padding: 0 15px;
+        }
+        .participant-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px 20px;
+            box-shadow: 0 2px 6px rgba(22, 101, 52, 0.06);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.92rem;
+            border-left: 4px solid var(--primary-light);
+        }
+        .participant-info { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+        .btn-change-id {
+            background: #dcfce7;
+            color: #14532d;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 16px auto 24px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+        }
+        @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(22, 101, 52, 0.07);
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .q-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .q-topic {
+            font-size: 0.85rem;
+            color: #14532d;
+            background: #dcfce7;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        .q-text { font-size: 1.08rem; line-height: 1.65; margin-bottom: 22px; }
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-item:hover { background-color: #f0fdf4; border-color: var(--primary-light); }
+        .option-item.selected { background-color: #dcfce7; border-color: var(--primary); font-weight: 600; }
+        .option-item.correct-ans { background-color: #bbf7d0; border-color: var(--success); }
+        .option-item.wrong-ans { background-color: #fee2e2; border-color: var(--danger); }
+        .opt-letter {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+        .option-item.selected .opt-letter { background: var(--primary); color: white; }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px solid var(--bg);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-prev { background: #64748b; color: white; }
+        .btn-ragu { background: var(--warning); color: #1e293b; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-submit { background: #0f766e; color: white; width: 100%; margin-top: 15px; padding: 12px; font-size: 1rem; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 15px; }
+        .nav-btn {
+            padding: 10px 0;
+            text-align: center;
+            border: 1px solid #cbd5e1;
+            background: white;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text);
+        }
+        .nav-btn.active { border: 2px solid var(--primary); transform: scale(1.05); }
+        .nav-btn.answered { background: var(--primary-light); color: white; border-color: var(--primary-light); }
+        .nav-btn.ragu { background: var(--warning); color: #1e293b; border-color: var(--warning); }
+        .nav-btn.review-wrong { background: var(--danger); color: white; border-color: var(--danger); }
+        .legend { display: flex; gap: 12px; font-size: 0.8rem; margin-top: 15px; flex-wrap: wrap; }
+        .legend span { display: flex; align-items: center; gap: 5px; }
+        .box-ind { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0fdf4;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            display: none;
+        }
+        .result-banner {
+            display: none;
+            background: linear-gradient(135deg, #14532d, #16a34a);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .result-banner.forced {
+            background: linear-gradient(135deg, #991b1b, #dc2626);
+        }
+        .result-identity {
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 10px auto 14px auto;
+            max-width: 640px;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+        .score-big { font-size: 2.2rem; font-weight: bold; margin: 8px 0; }
+        sup, sub { font-size: 0.75em; }
+
+        /* Modal Peringatan */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .modal-backdrop.show { display: flex; }
+        .modal-box {
+            background: white;
+            max-width: 460px;
+            width: 100%;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-top: 6px solid var(--danger);
+            text-align: center;
+        }
+        .modal-title { margin: 0 0 10px 0; color: var(--danger); font-size: 1.25rem; }
+        .modal-body { margin: 0 0 20px 0; line-height: 1.6; color: #334155; }
+        .btn-modal-ok { background: var(--primary); color: white; width: 100%; padding: 12px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>CAT OLIMPIADE BIOLOGI SMP — KOSIMA 2026 (35 Soal Seimbang)</h1>
+    <div class="header-right" id="examHeaderControls" style="display: none;">
+        <div class="violation-badge" id="violationBadge">Pelanggaran: 0 / 3 Peringatan</div>
+        <div class="timer-box" id="timer">01:30:00</div>
+    </div>
+</header>
+
+<!-- Form Identitas Awal -->
+<div class="login-wrapper" id="loginWrapper">
+    <div class="login-card">
+        <h2>Identitas Peserta Ujian</h2>
+        <p class="login-sub">Lengkapi data peserta sebelum memulai simulasi CAT Olimpiade Biologi SMP — KOSIMA 2026 (35 soal seimbang: 12 soal Kelas VII, 12 soal Kelas VIII, 11 soal Kelas IX).</p>
+
+        <div class="form-group">
+            <label for="inputNama">Nama Lengkap</label>
+            <input type="text" id="inputNama" placeholder="Contoh: Nabila Zahra" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+            <label for="inputKelas">Kelas</label>
+            <select id="inputKelas">
+                <option value="">-- Pilih Kelas --</option>
+                <option value="VII A">VII A</option>
+                <option value="VII B">VII B</option>
+                <option value="VII (Umum)">VII (Umum)</option>
+                <option value="VIII A">VIII A</option>
+                <option value="VIII B">VIII B</option>
+                <option value="VIII (Umum)">VIII (Umum)</option>
+                <option value="IX A">IX A</option>
+                <option value="IX B">IX B</option>
+                <option value="IX (Umum)">IX (Umum)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="inputNoPeserta">Nomor Peserta</label>
+            <input type="text" id="inputNoPeserta" placeholder="Contoh: KOSIMA-2026-BIO-001">
+        </div>
+
+        <div class="rules-box">
+            <strong>Ketentuan Ujian &amp; Skor:</strong>
+            <ul>
+                <li>Skor: <strong>Benar +4</strong>, <strong>Salah 0</strong>, <strong>Tidak Menjawab 0</strong> (maksimal 140).</li>
+                <li>Dilarang membuka tab lain, menutup tab, atau meminimalkan jendela ujian.</li>
+                <li>Batas <strong>3 kali peringatan</strong>; pada <strong>pelanggaran ke-4</strong> ujian langsung ditutup dan diselesaikan otomatis.</li>
+            </ul>
+        </div>
+
+        <div class="error-text" id="loginError">Mohon lengkapi Nama, Kelas, dan Nomor Peserta terlebih dahulu.</div>
+        <button type="button" class="btn-start" id="btnStartExam">Mulai Ujian</button>
+    </div>
+</div>
+
+<!-- Halaman Ujian -->
+<div class="exam-wrapper" id="examWrapper">
+    <div class="participant-bar">
+        <div class="participant-card">
+            <div class="participant-info">
+                <span><strong>Nama:</strong> <span id="dispNama">-</span></span>
+                <span><strong>Kelas:</strong> <span id="dispKelas">-</span></span>
+                <span><strong>No. Peserta:</strong> <span id="dispNoPeserta">-</span></span>
+            </div>
+            <button type="button" class="btn-change-id" id="btnChangeIdentity">Ganti Identitas</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div>
+            <div class="result-banner" id="resultBanner">
+                <h2 id="resultTitle">Hasil Simulasi KOSIMA 2026</h2>
+                <div class="result-identity" id="resultIdentity"></div>
+                <div class="score-big" id="scoreDisplay">0 / 140</div>
+                <p id="statDisplay"></p>
+                <p style="font-size: 0.9rem; opacity: 0.92;">Klik nomor soal di samping untuk melihat pembahasan lengkap setiap soal.</p>
+            </div>
+
+            <div class="card">
+                <div class="q-header">
+                    <span class="q-badge" id="qNumber">Soal No. 1</span>
+                    <span class="q-topic" id="qTopic">Memuat Topik...</span>
+                </div>
+                <div class="q-text" id="qText">Memuat soal...</div>
+                <div class="options" id="optionsContainer"></div>
+                
+                <div class="explanation" id="explanationBox">
+                    <strong>Pembahasan:</strong>
+                    <p id="explanationText" style="margin: 8px 0 0 0; line-height: 1.5;"></p>
+                </div>
+
+                <div class="controls">
+                    <button type="button" class="btn-prev" id="btnPrev">&laquo; Sebelumnya</button>
+                    <button type="button" class="btn-ragu" id="btnRagu">Ragu-Ragu</button>
+                    <button type="button" class="btn-next" id="btnNext">Selanjutnya &raquo;</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="height: fit-content;">
+            <h3 style="margin-top: 0; font-size: 1.05rem;">Navigasi Soal (35 Butir)</h3>
+            <p style="margin: 6px 0 0 0; font-size: 0.82rem; color: #475569;">
+                Skor: <strong>Benar +4</strong> | <strong>Salah 0</strong> | <strong>Kosong 0</strong>
+            </p>
+            <div class="nav-grid" id="navGrid"></div>
+            <div class="legend">
+                <span><i class="box-ind" style="background: var(--primary-light);"></i> Dijawab</span>
+                <span><i class="box-ind" style="background: var(--warning);"></i> Ragu</span>
+                <span><i class="box-ind" style="background: white; border: 1px solid #cbd5e1;"></i> Kosong</span>
+            </div>
+            <button type="button" class="btn-submit" id="btnSubmit">Selesai &amp; Kumpulkan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Peringatan Pelanggaran -->
+<div class="modal-backdrop" id="violationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+        <h3 class="modal-title" id="modalTitle">Peringatan Pelanggaran!</h3>
+        <p class="modal-body" id="modalMessage"></p>
+        <button type="button" class="btn-modal-ok" id="btnCloseModal">Saya Mengerti, Lanjutkan Ujian</button>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const questions = [
+        // ==================== KELAS VII (12 SOAL) ====================
+        {
+            topic: "Kelas VII - Ciri Makhluk Hidup & Metode Ilmiah",
+            q: "Dalam suatu percobaan pengaruh intensitas cahaya terhadap laju transpirasi daun bayam, variabel bebas, variabel terikat, dan variabel kontrol yang tepat berturut-turut adalah ....",
+            opts: [
+                "Intensitas cahaya; laju penguapan air daun; jenis dan luas permukaan daun",
+                "Laju penguapan air daun; intensitas cahaya; suhu ruang percobaan",
+                "Jenis daun; intensitas cahaya; laju penguapan air daun",
+                "Suhu ruang; jenis daun; intensitas cahaya"
+            ],
+            ans: 0,
+            exp: "Variabel bebas adalah faktor yang sengaja divariasikan (intensitas cahaya), variabel terikat adalah respons yang diukur (laju transpirasi/penguapan air daun), dan variabel kontrol adalah faktor yang dijaga tetap (jenis daun, luas permukaan, usia tanaman)."
+        },
+        {
+            topic: "Kelas VII - Klasifikasi Makhluk Hidup",
+            q: "Dua organisme dikelompokkan dalam ordo yang sama. Berdasarkan sistem taksonomi Linnaeus, kesimpulan yang paling pasti benar adalah ....",
+            opts: [
+                "Keduanya pasti berada dalam genus yang sama",
+                "Keduanya pasti berada dalam kelas yang sama",
+                "Keduanya pasti dapat saling kawin menghasilkan keturunan fertil",
+                "Keduanya memiliki habitat yang identik"
+            ],
+            ans: 1,
+            exp: "Urutan takson dari tinggi ke rendah: Kingdom &rarr; Filum/Divisi &rarr; Kelas &rarr; Ordo &rarr; Famili &rarr; Genus &rarr; Spesies. Jika berada pada ordo yang sama, maka pasti berada pada kelas, filum, dan kingdom yang sama."
+        },
+        {
+            topic: "Kelas VII - Mikroskop & Pengamatan Sel",
+            q: "Seorang siswa mengamati preparat epidermis bawang merah menggunakan lensa okuler 10&times; dan lensa objektif 40&times;. Jika diameter lapang pandang pada perbesaran 100&times; adalah 1,6 mm, perkiraan diameter lapang pandang pada perbesaran tersebut adalah ....",
+            opts: ["0,2 mm", "0,4 mm", "0,8 mm", "1,6 mm"],
+            ans: 1,
+            exp: "Perbesaran total = 10 &times; 40 = 400&times;. Diameter lapang pandang berbanding terbalik dengan perbesaran: d<sub>2</sub> = d<sub>1</sub> &times; (M<sub>1</sub> / M<sub>2</sub>) = 1,6 mm &times; (100 / 400) = 0,4 mm."
+        },
+        {
+            topic: "Kelas VII - Organisasi Kehidupan (Sel)",
+            q: "Suatu sel tumbuhan dipindahkan ke larutan hipertonik pekat. Perubahan yang akan terjadi pada sel tersebut adalah ....",
+            opts: [
+                "Air bergerak masuk ke vakuola sehingga sel membengkak dan lisis",
+                "Air keluar dari sel sehingga membran plasma terlepas dari dinding sel (plasmolisis)",
+                "Kloroplas membelah cepat untuk mengimbangi kadar garam",
+                "Dinding sel larut sehingga bentuk sel menjadi bulat seperti sel hewan"
+            ],
+            ans: 1,
+            exp: "Pada larutan hipertonik (konsentrasi zat terlarut lebih tinggi di luar sel), air bergerak keluar secara osmosis sehingga volume sitoplasma dan vakuola menyusut dan membran sel terlepas dari dinding sel (plasmolisis)."
+        },
+        {
+            topic: "Kelas VII - Ekosistem & Rantai Makanan",
+            q: "Pada suatu rantai makanan: Rumput &rarr; Belalang &rarr; Katak &rarr; Ular &rarr; Elang. Jika energi yang tersimpan pada tingkat produsen adalah 20.000 kJ dan efisiensi transfer energi antar trofik sebesar 10%, energi yang tersedia bagi elang adalah ....",
+            opts: ["200 kJ", "20 kJ", "2 kJ", "0,2 kJ"],
+            ans: 2,
+            exp: "Dengan efisiensi 10% per tingkat trofik: Belalang (trofik 2) = 2.000 kJ; Katak (trofik 3) = 200 kJ; Ular (trofik 4) = 20 kJ; Elang (trofik 5) = 2 kJ."
+        },
+        {
+            topic: "Kelas VII - Interaksi Antarorganisme",
+            q: "Hubungan antara jamur mikoriza dengan akar tanaman pinus merupakan contoh simbiosis mutualisme karena ....",
+            opts: [
+                "Jamur mendapat gula dari pinus, sementara pinus terbantu penyerapan air dan mineralnya",
+                "Jamur membusukkan jaringan hidup pinus untuk memperoleh spora",
+                "Pinus menghambat pertumbuhan jamur lain di sekitar akarnya",
+                "Jamur mengambil nutrisi tanpa memberi dampak apa pun bagi pinus"
+            ],
+            ans: 0,
+            exp: "Mikoriza memperluas permukaan penyerapan air dan ion anorganik (seperti fosfat) bagi tumbuhan inang, sedangkan tumbuhan menyediakan hasil fotosintesis (karbohidrat) bagi jamur."
+        },
+        {
+            topic: "Kelas VII - Pencemaran & Dampak Lingkungan",
+            q: "Pembuangan limbah pupuk kaya nitrat dan fosfat secara berlebihan ke danau dapat memicu ledakan populasi alga (<i>algal bloom</i>) yang berujung matinya ikan akibat ....",
+            opts: [
+                "Peningkatan kadar oksigen terlarut pada malam hari",
+                "Penurunan oksigen terlarut saat dekomposer menguraikan biomassa alga yang mati",
+                "Kenaikan pH air danau menjadi sangat basa akibat fotosintesis",
+                "Pengendapan logam berat pada insang ikan secara langsung"
+            ],
+            ans: 1,
+            exp: "Eutrofikasi memicu pertumbuhan alga berlebih. Ketika alga mati, bakteri pengurai berkembang pesat dan mengonsumsi oksigen terlarut dalam air sehingga ikan mengalami hipoksia/kekurangan oksigen."
+        },
+        {
+            topic: "Kelas VII - Keanekaragaman Hayati Indonesia",
+            q: "Wilayah Wallacea di Indonesia (meliputi Sulawesi, Nusa Tenggara, dan Maluku) memiliki kekhasan berupa tingginya spesies endemik karena ....",
+            opts: [
+                "Selalu terhubung dengan Paparan Sunda dan Paparan Sahul saat zaman es",
+                "Merupakan zona transisi yang terpisah oleh selat dalam sehingga isolasi geografis mendorong spesiasi",
+                "Memiliki iklim kutub yang membatasi persebaran hewan menyusui",
+                "Seluruhnya terbentuk dari endapan aluvial sungai besar"
+            ],
+            ans: 1,
+            exp: "Kawasan Wallacea dibatasi palung dan selat dalam yang tidak pernah menyatu penuh dengan dangkalan Asia maupun Australia saat permukaan laut turun, sehingga memunculkan fauna peralihan dan endemisme tinggi."
+        },
+        {
+            topic: "Kelas VII - Anatomi & Fisiologi Tumbuhan",
+            q: "Jaringan pengangkut yang berfungsi mengangkut hasil fotosintesis dari daun ke seluruh bagian tumbuhan sekaligus dapat mengalir dua arah (ke atas maupun ke bawah) adalah ....",
+            opts: ["Xilem", "Floem", "Kambium", "Epidermis"],
+            ans: 1,
+            exp: "Floem mengangkut zat organik terlarut (terutama sukrosa) dari organ sumber (<i>source</i>, seperti daun) ke organ penyimpanan/penggunaan (<i>sink</i>, seperti akar, batang muda, atau buah) dengan aliran dua arah."
+        },
+        {
+            topic: "Kelas VII - Fotosintesis",
+            q: "Pada percobaan Sachs, daun yang sebagian ditutup kertas timah lalu terkena cahaya matahari, ditetesi larutan Lugol/iodin setelah direbus dan dicelup alkohol. Bagian yang tertutup kertas timah tidak berubah menjadi biru tua karena ....",
+            opts: [
+                "Klorofil rusak akibat terpapar larutan iodin",
+                "Tidak terjadi pembentukan amilum karena cahaya terhalang",
+                "Oksigen keluar terlalu cepat sehingga glukosa terurai",
+                "Stomata menutup karena suhu terlalu rendah"
+            ],
+            ans: 1,
+            exp: "Tanpa cahaya, reaksi terang fotosintesis terhambat sehingga tidak terbentuk ATP dan NADPH untuk sintesis karbohidrat/amilum. Larutan iodin bereaksi dengan amilum menghasilkan warna biru kehitaman."
+        },
+        {
+            topic: "Kelas VII - Gerak pada Tumbuhan",
+            q: "Gerak menutupnya daun putri malu (<i>Mimosa pudica</i>) saat disentuh tergolong gerak ....",
+            opts: ["Fototropisme", "Geotropisme", "Seismonasti", "Hidrotropisme"],
+            ans: 2,
+            exp: "Gerak nasti tidak bergantung pada arah datangnya rangsang. Respons gerak akibat rangsangan sentuhan/getaran mekanis disebut seismonasti atau tigmonasti."
+        },
+        {
+            topic: "Kelas VII - Struktur Bunga & Penyerbukan",
+            q: "Bunga yang memiliki kelopak, mahkota, benang sari, dan putik secara lengkap disebut bunga lengkap, sedangkan bunga yang memiliki benang sari dan putik dalam satu bunga disebut ....",
+            opts: ["Bunga uniseksual", "Bunga hermafrodit (biseksual)", "Bunga majemuk", "Bunga tidak sempurna"],
+            ans: 1,
+            exp: "Bunga hermafrodit/biseksual memiliki kedua alat reproduksi (benang sari dan putik) pada satu bunga, terlepas apakah memiliki perhiasan bunga lengkap atau tidak."
+        },
+
+        // ==================== KELAS VIII (12 SOAL) ====================
+        {
+            topic: "Kelas VIII - Sistem Gerak Manusia",
+            q: "Saat lengan bawah ditekuk ke atas (fleksi sendi siku), mekanisme kerja otot bisep dan trisep yang benar adalah ....",
+            opts: [
+                "Bisep kontraksi, trisep relaksasi",
+                "Bisep relaksasi, trisep kontraksi",
+                "Bisep dan trisep sama-sama kontraksi",
+                "Bisep dan trisep sama-sama relaksasi"
+            ],
+            ans: 0,
+            exp: "Otot bisep dan trisep bekerja secara antagonis. Untuk mengangkat/menekuk lengan bawah ke arah bahu, otot bisep berkontraksi menarik tulang hasta/pengumpil ke atas sementara otot trisep berelaksasi."
+        },
+        {
+            topic: "Kelas VIII - Sistem Pencernaan Manusia",
+            q: "Enzim pepsin yang dihasilkan oleh sel chief lambung berfungsi memecah protein menjadi pepton, dan bekerja optimal pada suasana asam yang diciptakan oleh ....",
+            opts: ["Empedu", "Asam klorida (HCl)", "Getah pankreas", "Amilase"],
+            ans: 1,
+            exp: "Sel parietal lambung mensekresikan HCl yang menurunkan pH lambung (sekitar 1,5–3,5), mengaktifkan pepsinogen menjadi pepsin, dan membunuh mikroorganisme."
+        },
+        {
+            topic: "Kelas VIII - Uji Nutrisi & Metabolisme",
+            q: "Suatu bahan makanan diuji dengan larutan Biuret dan menghasilkan warna ungu, sedangkan uji Benedict setelah pemanasan menunjukkan warna biru tetap. Kesimpulan yang paling tepat adalah bahan tersebut mengandung ....",
+            opts: [
+                "Protein tetapi tidak mengandung gula pereduksi (glukosa)",
+                "Glukosa tetapi tidak mengandung protein",
+                "Lemak jenuh dan pati",
+                "Protein dan glukosa sekaligus"
+            ],
+            ans: 0,
+            exp: "Reagen Biuret bereaksi dengan ikatan peptida pada protein menghasilkan warna ungu. Reagen Benedict berubah menjadi merah bata bila terdapat gula pereduksi; jika tetap biru berarti gula pereduksi tidak terdeteksi."
+        },
+        {
+            topic: "Kelas VIII - Sistem Peredaran Darah",
+            q: "Urutan peredaran darah kecil (pulmonalis) yang tepat pada manusia adalah ....",
+            opts: [
+                "Biliki kiri &rarr; aorta &rarr; seluruh tubuh &rarr; serambi kanan",
+                "Biliki kanan &rarr; arteri pulmonalis &rarr; paru-paru &rarr; vena pulmonalis &rarr; serambi kiri",
+                "Serambi kiri &rarr; bilik kiri &rarr; arteri pulmonalis &rarr; paru-paru",
+                "Bilik kanan &rarr; vena pulmonalis &rarr; paru-paru &rarr; bilik kiri"
+            ],
+            ans: 1,
+            exp: "Darah miskin oksigen dari bilik kanan dipompa melalui arteri pulmonalis menuju paru-paru untuk pertukaran gas, lalu darah kaya oksigen kembali ke serambi kiri melalui vena pulmonalis."
+        },
+        {
+            topic: "Kelas VIII - Komponen Darah & Imunitas",
+            q: "Proses penggumpalan darah saat terjadi luka melibatkan perubahan fibrinogen menjadi benang-benang fibrin yang dikatalisis oleh trombin dengan bantuan ion ....",
+            opts: ["Natrium (Na<sup>+</sup>)", "Kalsium (Ca<sup>2+</sup>) dan vitamin K", "Kalium (K<sup>+</sup>)", "Besi (Fe<sup>2+</sup>)"],
+            ans: 1,
+            exp: "Jaringan yang rusak dan trombosit melepaskan tromboplastin; bersama ion Ca<sup>2+</sup> dan vitamin K, protrombin diubah menjadi trombin yang kemudian mengubah fibrinogen larut menjadi fibrin tidak larut."
+        },
+        {
+            topic: "Kelas VIII - Sistem Pernapasan Manusia",
+            q: "Sebagian besar karbon dioksida (CO<sub>2</sub>) yang dihasilkan jaringan tubuh diangkut dalam darah menuju paru-paru dalam bentuk ....",
+            opts: [
+                "Ion bikarbonat (HCO<sub>3</sub><sup>&minus;</sup>) dalam plasma darah",
+                "Karboksihemoglobin di dalam nukleus eritrosit",
+                "Gas CO<sub>2</sub> bebas yang terikat pada trombosit",
+                "Asam karbonat padat di dalam alveolus"
+            ],
+            ans: 0,
+            exp: "Sekitar 70% CO<sub>2</sub> berdifusi ke eritrosit, bereaksi dengan air membentuk asam karbonat yang terurai menjadi H<sup>+</sup> dan ion bikarbonat (HCO<sub>3</sub><sup>&minus;</sup>) yang diangkut ke plasma darah."
+        },
+        {
+            topic: "Kelas VIII - Mekanika Pernapasan",
+            q: "Saat inspirasi dalam keadaan normal, kontraksi otot diafragma dan otot antartulang rusuk luar menyebabkan ....",
+            opts: [
+                "Volume rongga dada membesar, tekanan udara paru menurun di bawah tekanan atmosfer sehingga udara masuk",
+                "Volume rongga dada mengecil, tekanan udara paru meningkat sehingga udara terdorong masuk",
+                "Diafragma melengkung ke atas dan tekanan udara paru lebih besar dari luar",
+                "Udara keluar dari paru-paru karena relaksasi otot interkostal"
+            ],
+            ans: 0,
+            exp: "Kontraksi diafragma (mendatar) dan otot antartulang rusuk luar memperbesar volume rongga dada, menurunkan tekanan intrapulmoner di bawah tekanan udara luar sehingga udara mengalir masuk ke paru-paru."
+        },
+        {
+            topic: "Kelas VIII - Sistem Ekskresi (Ginjal)",
+            q: "Proses penyaringan darah yang menghasilkan filtrat glomerulus (urin primer) berlangsung di bagian ....",
+            opts: ["Tubulus kontortus proksimal", "Glomerulus dan kapsula Bowman", "Lengkung Henle", "Tubulus kolektivus"],
+            ans: 1,
+            exp: "Tekanan hidrostatis darah di kapiler glomerulus mendorong air dan zat terlarut berukuran kecil (glukosa, asam amino, garam, urea) melewati membran filtrasi masuk ke kapsula Bowman."
+        },
+        {
+            topic: "Kelas VIII - Fungsi Hati & Kulit (Ekskresi)",
+            q: "Perombakan sel darah merah yang telah tua di hati menghasilkan zat warna empedu (bilirubin/biliverdin), sedangkan sel globinnya dipecah menjadi asam amino dan zat besinya ....",
+            opts: [
+                "Dibuang seluruhnya melalui keringat",
+                "Disimpan di hati/limpa untuk digunakan kembali membentuk hemoglobin baru",
+                "Diubah menjadi glikogen secara langsung",
+                "Dikeluarkan melalui ginjal bersama urin"
+            ],
+            ans: 1,
+            exp: "Zat besi (Fe) hasil perombakan hemoglobin disimpan di hati (terikat feritin) atau limpa untuk didaur ulang dalam eritropoiesis (pembentukan sel darah merah baru)."
+        },
+        {
+            topic: "Kelas VIII - Sistem Saraf & Gerak Refleks",
+            q: "Urutan jalannya impuls pada gerak refleks yang benar adalah ....",
+            opts: [
+                "Reseptor &rarr; neuron sensorik &rarr; otak sadar &rarr; neuron motorik &rarr; efektor",
+                "Reseptor &rarr; neuron sensorik &rarr; sumsum tulang belakang &rarr; neuron motorik &rarr; efektor",
+                "Efektor &rarr; neuron motorik &rarr; sumsum tulang belakang &rarr; neuron sensorik &rarr; reseptor",
+                "Reseptor &rarr; neuron motorik &rarr; interneuron &rarr; neuron sensorik &rarr; efektor"
+            ],
+            ans: 1,
+            exp: "Gerak refleks berlangsung cepat tanpa menunggu pengolahan sadar di otak: rangsang diterima reseptor &rarr; neuron sensorik &rarr; konektor di sumsum tulang belakang &rarr; neuron motorik &rarr; efektor."
+        },
+        {
+            topic: "Kelas VIII - Sistem Indera (Mata & Telinga)",
+            q: "Cacat mata miopi (rabun jauh) terjadi karena bayangan benda jauh jatuh di depan retina sehingga dapat dibantu dengan kacamata berlensa ....",
+            opts: ["Cembung (positif)", "Cekung (negatif)", "Silindris", "Progresif ganda"],
+            ans: 1,
+            exp: "Pada miopi, lensa mata terlalu cembung atau bola mata terlalu panjang sehingga bayangan benda jauh terbentuk di depan retina. Lensa cekung (divergen) menyebarkan cahaya terlebih dahulu agar bayangan jatuh tepat di retina."
+        },
+        {
+            topic: "Kelas VIII - Zat Aditif & Psikotropika",
+            q: "Pemanis buatan seperti sakarin dan siklamat sering digunakan pada produk rendah kalori karena ....",
+            opts: [
+                "Memiliki tingkat kemanisan jauh lebih tinggi daripada sukrosa dengan kalori sangat kecil atau nol",
+                "Mengandung vitamin C tinggi yang mencegah oksidasi makanan",
+                "Berfungsi sebagai pengawet antibakteri alami pada minuman",
+                "Meningkatkan kadar glukosa darah secara cepat"
+            ],
+            ans: 0,
+            exp: "Pemanis buatan berkalori rendah/non-kalori memberikan rasa manis kuat pada jumlah sangat sedikit sehingga tidak menambah beban kalori sukrosa, meski penggunaannya harus dibatasi sesuai ambang aman."
+        },
+
+        // ==================== KELAS IX (11 SOAL) ====================
+        {
+            topic: "Kelas IX - Pembelahan Sel (Mitosis & Meiosis)",
+            q: "Jika sebuah sel induk hewan yang memiliki 2n = 24 kromosom mengalami pembelahan meiosis hingga menghasilkan sel gamet, jumlah kromosom pada setiap sel anak hasil meiosis II adalah ....",
+            opts: ["48 kromosom", "24 kromosom", "12 kromosom", "6 kromosom"],
+            ans: 2,
+            exp: "Meiosis bersifat reduksi (mengurangi jumlah kromosom dari diploid 2n menjadi haploid n). Karena 2n = 24, maka n = 12 kromosom pada setiap gamet."
+        },
+        {
+            topic: "Kelas IX - Sistem Reproduksi Manusia",
+            q: "Hormon yang memicu terjadinya ovulasi (pelepasan oosit sekunder dari folikel matang di ovarium) pada siklus menstruasi wanita adalah lonjakan ....",
+            opts: ["Luteinizing Hormone (LH)", "Progesteron", "Oksitosin", "Prolaktin"],
+            ans: 0,
+            exp: "Kadar estrogen yang tinggi menjelang pertengahan siklus memicu umpan balik positif ke hipofisis anterior sehingga terjadi lonjakan LH (<i>LH surge</i>) yang merangsang ovulasi."
+        },
+        {
+            topic: "Kelas IX - Perkembangan Janin & Kehamilan",
+            q: "Struktur yang menghubungkan janin dengan dinding rahim ibu serta menjadi tempat pertukaran nutrisi, gas pernapasan, dan zat sisa metabolisme secara difusi/transpor aktif adalah ....",
+            opts: ["Amnion", "Plasenta", "Oviduk", "Korpus luteum"],
+            ans: 1,
+            exp: "Plasenta dibentuk dari jaringan embrio dan endometrium ibu, memungkinkan pertukaran zat antara darah ibu dan darah janin melalui tali pusat tanpa mencampur darah keduanya secara langsung."
+        },
+        {
+            topic: "Kelas IX - Pewarisan Sifat (Monohibrid)",
+            q: "Persilangan antara tanaman kacang kapri berbiji bulat heterozigot (Bb) dengan berbiji kisut (bb) menghasilkan keturunan dengan perbandingan fenotipe ....",
+            opts: [
+                "100% bulat",
+                "50% bulat : 50% kisut",
+                "75% bulat : 25% kisut",
+                "25% bulat : 75% kisut"
+            ],
+            ans: 1,
+            exp: "Gamet induk Bb adalah B dan b; gamet induk bb adalah b. Keturunannya terdiri atas Bb (bulat) dan bb (kisut) dengan rasio 1 : 1, yaitu 50% bulat dan 50% kisut."
+        },
+        {
+            topic: "Kelas IX - Pewarisan Sifat (Dihibrid)",
+            q: "Pada persilangan dihibrid tanaman ercis biji bulat-kuning heterozigot (RrYy) dengan sesamanya (R = bulat dominan, r = kisut; Y = kuning dominan, y = hijau), peluang munculnya keturunan berbiji kisut-hijau (rryy) adalah ....",
+            opts: ["1/16", "3/16", "9/16", "1/4"],
+            ans: 0,
+            exp: "Peluang muncul alel resesif ganda rr adalah 1/4 dan yy adalah 1/4. Karena pemisahan alel bebas, peluang rryy = (1/4) &times; (1/4) = 1/16."
+        },
+        {
+            topic: "Kelas IX - Kelainan Terkait Genetika",
+            q: "Seorang wanita pembawa sifat (<i>carrier</i>) buta warna (X<sup>B</sup>X<sup>b</sup>) menikah dengan pria normal (X<sup>B</sup>Y). Kemungkinan anak laki-laki mereka menderita buta warna adalah ....",
+            opts: ["0%", "25%", "50%", "100%"],
+            ans: 2,
+            exp: "Anak laki-laki menerima kromosom Y dari ayah dan salah satu kromosom X dari ibu (peluang X<sup>B</sup> = 1/2 dan X<sup>b</sup> = 1/2). Jadi 50% dari anak laki-laki (25% dari total seluruh anak) akan buta warna (X<sup>b</sup>Y)."
+        },
+        {
+            topic: "Kelas IX - Bioteknologi Konvensional & Modern",
+            q: "Pembuatan tempe memanfaatkan jamur <i>Rhizopus oligosporus</i> yang menghasilkan enzim proteolitik dan amilolitik untuk menguraikan komponen kedelai, sedangkan pembuatan yogurt memanfaatkan bakteri asam laktat seperti ....",
+            opts: [
+                "<i>Lactobacillus bulgaricus</i> dan <i>Streptococcus thermophilus</i>",
+                "<i>Saccharomyces cerevisiae</i> dan <i>Aspergillus niger</i>",
+                "<i>Penicillium notatum</i> dan <i>Acetobacter xylinum</i>",
+                "<i>Spirulina platensis</i> dan <i>Chlorella pyrenoidosa</i>"
+            ],
+            ans: 0,
+            exp: "<i>Lactobacillus bulgaricus</i> dan <i>Streptococcus thermophilus</i> memfermentasi laktosa susu menjadi asam laktat yang menurunkan pH sehingga protein susu (kasein) menggumpal membentuk tekstur khas yogurt."
+        },
+        {
+            topic: "Kelas IX - Rekayasa Genetika & Kloning",
+            q: "Dalam teknologi DNA rekombinan untuk menghasilkan insulin manusia menggunakan bakteri <i>Escherichia coli</i>, fungsi enzim restriksi endonuklease adalah ....",
+            opts: [
+                "Menyambungkan fragmen gen insulin ke plasmid bakteri",
+                "Memotong DNA pada urutan basa tertentu untuk menghasilkan ujung lengket yang sesuai",
+                "Menggandakan salinan gen insulin secara berulang di dalam tabung reaksi",
+                "Mengubah RNA duta menjadi protein insulin di ribosom"
+            ],
+            ans: 1,
+            exp: "Enzim restriksi endonuklease mengenali dan memotong sekuens nukleotida spesifik pada DNA (gen target dan vektor plasmid), sedangkan penyambungannya dilakukan oleh enzim DNA ligase."
+        },
+        {
+            topic: "Kelas IX - Adaptasi Makhluk Hidup",
+            q: "Tanaman xerofit seperti kaktus memiliki daun yang termodifikasi menjadi duri dan batang yang berdaging (sukulen) sebagai bentuk adaptasi morfologi untuk ....",
+            opts: [
+                "Mempercepat penyerapan oksigen dari udara kering",
+                "Mengurangi penguapan air (transpirasi) dan menyimpan cadangan air di lingkungan gersang",
+                "Menangkap serangga sebagai sumber nitrogen utama",
+                "Mengapung di permukaan air yang mengalir deras"
+            ],
+            ans: 1,
+            exp: "Modifikasi daun menjadi duri memperkecil luas permukaan penguapan sekaligus melindungi dari herbivora, sementara jaringan parenkim air pada batang menyimpan cadangan air saat musim kering."
+        },
+        {
+            topic: "Kelas IX - Tanah & Organisme Tanah",
+            q: "Bakteri <i>Rhizobium leguminosarum</i> yang hidup di bintil akar tanaman kacang-kacangan (Leguminosae) berperan penting dalam kesuburan tanah karena mampu ....",
+            opts: [
+                "Mengikat nitrogen bebas di udara (N<sub>2</sub>) menjadi senyawa nitrogen yang dapat dimanfaatkan tumbuhan",
+                "Mengubah mineral silikat menjadi pasir kuarsa",
+                "Menghasilkan racun untuk membunuh seluruh cacing tanah",
+                "Menghambat proses nitrifikasi di dalam tanah"
+            ],
+            ans: 0,
+            exp: "<i>Rhizobium</i> memiliki enzim nitrogenase yang mereduksi nitrogen atmosfer (N<sub>2</sub>) menjadi amonia (NH<sub>3</sub>) dalam simbiosis mutualisme dengan polong-polongan, sehingga memperkaya nitrogen tanah."
+        },
+        {
+            topic: "Kelas IX - Teknologi Ramah Lingkungan",
+            q: "Pemanfaatan mikroorganisme dan tanaman (fitoremediasi) untuk mengurai atau menyerap zat pencemar seperti minyak atau logam berat pada tanah dan air tercemar disebut ....",
+            opts: ["Bioremediasi", "Eutrofikasi", "Bioakumulasi", "Destilasi bertingkat"],
+            ans: 0,
+            exp: "Bioremediasi adalah penggunaan agen biologis (bakteri, jamur, atau tumbuhan) untuk menetralkan, menguraikan, atau mengurangi tingkat polutan berbahaya di lingkungan."
+        }
+    ];
+
+    const MAX_WARNINGS = 3;
+    let participant = { nama: "", kelas: "", noPeserta: "" };
+    let examStarted = false;
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let raguFlags = new Array(questions.length).fill(false);
+    let isSubmitted = false;
+    let timeLeft = 90 * 60;
+    let violations = 0;
+    let lastViolationTime = 0;
+    let timerInterval = null;
+
+    const modalEl = document.getElementById('violationModal');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const modalMessageEl = document.getElementById('modalMessage');
+    const violationBadgeEl = document.getElementById('violationBadge');
+
+    function updateViolationBadge() {
+        if (violations <= MAX_WARNINGS) {
+            violationBadgeEl.innerText = 'Pelanggaran: ' + violations + ' / ' + MAX_WARNINGS + ' Peringatan';
+        } else {
+            violationBadgeEl.innerText = 'Pelanggaran: 4 / 3 (Ujian Ditutup)';
+        }
+    }
+
+    function showViolationModal(title, message, isFinal) {
+        modalTitleEl.innerText = title;
+        modalMessageEl.innerHTML = message;
+        document.getElementById('btnCloseModal').style.display = isFinal ? 'none' : 'inline-block';
+        modalEl.classList.add('show');
+    }
+
+    document.getElementById('btnCloseModal').addEventListener('click', function() {
+        modalEl.classList.remove('show');
+    });
+
+    function recordViolation(reasonText) {
+        if (!examStarted || isSubmitted) return;
+
+        const now = Date.now();
+        if (now - lastViolationTime < 600) return;
+        lastViolationTime = now;
+
+        violations++;
+        updateViolationBadge();
+
+        if (violations <= MAX_WARNINGS) {
+            const sisa = MAX_WARNINGS - violations;
+            const sisaMsg = sisa > 0
+                ? 'Sisa kesempatan peringatan: <strong>' + sisa + ' kali lagi</strong>. Jika terjadi pelanggaran ke-4, ujian akan langsung ditutup dan diselesaikan otomatis.'
+                : 'Ini adalah <strong>peringatan terakhir (ke-3)</strong>. Jika Anda melakukan pelanggaran sekali lagi (ke-4), ujian akan langsung ditutup dan dikumpulkan otomatis!';
+
+            showViolationModal(
+                'Peringatan Ke-' + violations + ' dari ' + MAX_WARNINGS,
+                'Sistem mendeteksi aktivitas <strong>' + reasonText + '</strong>.<br><br>' + sisaMsg,
+                false
+            );
+        } else {
+            submitExam(true, true, reasonText);
+        }
+    }
+
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden && examStarted && !isSubmitted) {
+            recordViolation('berpindah tab, menutup tab/jendela, atau meminimalkan browser');
+        }
+    });
+
+    window.addEventListener('blur', function() {
+        if (examStarted && !isSubmitted) {
+            recordViolation('meninggalkan halaman ujian atau membuka aplikasi/jendela lain');
+        }
+    });
+
+    window.addEventListener('beforeunload', function(e) {
+        if (examStarted && !isSubmitted) {
+            e.preventDefault();
+            e.returnValue = 'Ujian masih berlangsung. Menutup atau memuat ulang halaman dapat tercatat sebagai pelanggaran.';
+            return e.returnValue;
+        }
+    });
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        const timerEl = document.getElementById('timer');
+        timerInterval = setInterval(function() {
+            if (isSubmitted) { clearInterval(timerInterval); return; }
+            timeLeft--;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitExam(true, false, '');
+                return;
+            }
+            const h = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+            const m = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+            const s = String(timeLeft % 60).padStart(2, '0');
+            timerEl.innerText = h + ':' + m + ':' + s;
+        }, 1000);
+    }
+
+    document.getElementById('btnStartExam').addEventListener('click', function() {
+        const nama = document.getElementById('inputNama').value.trim();
+        const kelas = document.getElementById('inputKelas').value.trim();
+        const noPeserta = document.getElementById('inputNoPeserta').value.trim();
+        const errEl = document.getElementById('loginError');
+
+        if (!nama || !kelas || !noPeserta) {
+            errEl.style.display = 'block';
+            return;
+        }
+
+        errEl.style.display = 'none';
+        participant = { nama: nama, kelas: kelas, noPeserta: noPeserta };
+
+        document.getElementById('dispNama').innerText = nama;
+        document.getElementById('dispKelas').innerText = kelas;
+        document.getElementById('dispNoPeserta').innerText = noPeserta;
+
+        document.getElementById('loginWrapper').style.display = 'none';
+        document.getElementById('examWrapper').style.display = 'block';
+        document.getElementById('examHeaderControls').style.display = 'flex';
+
+        if (!examStarted) {
+            examStarted = true;
+            updateViolationBadge();
+            loadQuestion(0);
+            startTimer();
+        }
+    });
+
+    document.getElementById('btnChangeIdentity').addEventListener('click', function() {
+        if (isSubmitted) return;
+        document.getElementById('inputNama').value = participant.nama;
+        document.getElementById('inputKelas').value = participant.kelas;
+        document.getElementById('inputNoPeserta').value = participant.noPeserta;
+        document.getElementById('loginWrapper').style.display = 'block';
+        document.getElementById('examWrapper').style.display = 'none';
+    });
+
+    function renderNav() {
+        const navGrid = document.getElementById('navGrid');
+        navGrid.innerHTML = '';
+        questions.forEach(function(_, idx) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'nav-btn';
+            btn.innerText = idx + 1;
+            if (idx === currentIdx) btn.classList.add('active');
+            
+            if (isSubmitted) {
+                if (userAnswers[idx] === questions[idx].ans) {
+                    btn.classList.add('answered');
+                } else {
+                    btn.classList.add('review-wrong');
+                }
+            } else {
+                if (raguFlags[idx]) btn.classList.add('ragu');
+                else if (userAnswers[idx] !== null) btn.classList.add('answered');
+            }
+            
+            btn.addEventListener('click', function() { loadQuestion(idx); });
+            navGrid.appendChild(btn);
+        });
+    }
+
+    function loadQuestion(idx) {
+        currentIdx = idx;
+        const q = questions[idx];
+        document.getElementById('qNumber').innerText = 'Soal No. ' + (idx + 1);
+        document.getElementById('qTopic').innerText = q.topic;
+        document.getElementById('qText').innerHTML = q.q;
+
+        const optsContainer = document.getElementById('optionsContainer');
+        optsContainer.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+
+        q.opts.forEach(function(opt, i) {
+            const div = document.createElement('div');
+            div.className = 'option-item';
+            
+            if (isSubmitted) {
+                if (i === q.ans) div.classList.add('correct-ans');
+                else if (userAnswers[idx] === i) div.classList.add('wrong-ans');
+            } else {
+                if (userAnswers[idx] === i) div.classList.add('selected');
+                div.addEventListener('click', function() {
+                    userAnswers[currentIdx] = i;
+                    loadQuestion(currentIdx);
+                });
+            }
+
+            div.innerHTML = '<span class="opt-letter">' + letters[i] + '</span> <span>' + opt + '</span>';
+            optsContainer.appendChild(div);
+        });
+
+        const expBox = document.getElementById('explanationBox');
+        if (isSubmitted) {
+            expBox.style.display = 'block';
+            document.getElementById('explanationText').innerHTML = q.exp;
+        } else {
+            expBox.style.display = 'none';
+        }
+
+        document.getElementById('btnPrev').disabled = idx === 0;
+        document.getElementById('btnNext').disabled = idx === questions.length - 1;
+        document.getElementById('btnRagu').style.display = isSubmitted ? 'none' : 'inline-block';
+        renderNav();
+    }
+
+    document.getElementById('btnPrev').addEventListener('click', function() {
+        if (currentIdx > 0) loadQuestion(currentIdx - 1);
+    });
+
+    document.getElementById('btnNext').addEventListener('click', function() {
+        if (currentIdx < questions.length - 1) loadQuestion(currentIdx + 1);
+    });
+
+    document.getElementById('btnRagu').addEventListener('click', function() {
+        if (!isSubmitted) {
+            raguFlags[currentIdx] = !raguFlags[currentIdx];
+            renderNav();
+        }
+    });
+
+    function submitExam(auto, byViolation, lastReason) {
+        if (isSubmitted) return;
+
+        if (!auto && !byViolation) {
+            const unanswered = userAnswers.filter(function(a) { return a === null; }).length;
+            const confirmMsg = unanswered > 0 
+                ? 'Masih ada ' + unanswered + ' soal belum dijawab. Yakin ingin mengumpulkan?'
+                : 'Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil?';
+            if (!confirm(confirmMsg)) return;
+        }
+
+        isSubmitted = true;
+        if (timerInterval) clearInterval(timerInterval);
+        document.getElementById('btnSubmit').style.display = 'none';
+        document.getElementById('btnChangeIdentity').style.display = 'none';
+        
+        let correct = 0, wrong = 0, empty = 0;
+        questions.forEach(function(q, idx) {
+            if (userAnswers[idx] === null) empty++;
+            else if (userAnswers[idx] === q.ans) correct++;
+            else wrong++;
+        });
+
+        const score = correct * 4;
+        const maxScore = questions.length * 4;
+
+        document.getElementById('resultIdentity').innerHTML =
+            '<strong>Nama:</strong> ' + participant.nama +
+            ' &nbsp;|&nbsp; <strong>Kelas:</strong> ' + participant.kelas +
+            ' &nbsp;|&nbsp; <strong>No. Peserta:</strong> ' + participant.noPeserta;
+
+        const banner = document.getElementById('resultBanner');
+        banner.style.display = 'block';
+
+        if (byViolation) {
+            banner.classList.add('forced');
+            document.getElementById('resultTitle').innerText = 'Ujian Ditutup Otomatis (Pelanggaran Ke-4)';
+            showViolationModal(
+                'Ujian Dihentikan & Diselesaikan',
+                'Anda telah melewati batas 3 kali peringatan setelah terdeteksi <strong>' + (lastReason || 'melakukan pelanggaran') + '</strong>.<br><br>Sesi ujian resmi ditutup dan jawaban peserta <strong>' + participant.nama + '</strong> (' + participant.noPeserta + ') telah dikumpulkan otomatis.',
+                true
+            );
+        } else {
+            banner.classList.remove('forced');
+            document.getElementById('resultTitle').innerText = auto ? 'Waktu Habis — Ujian Selesai' : 'Hasil Simulasi KOSIMA 2026';
+        }
+
+        document.getElementById('scoreDisplay').innerText = 'Skor: ' + score + ' / ' + maxScore;
+        document.getElementById('statDisplay').innerText = 'Benar: ' + correct + ' (+4) | Salah: ' + wrong + ' (0) | Kosong: ' + empty + ' (0)';
+
+        loadQuestion(0);
+    }
+
+    document.getElementById('btnSubmit').addEventListener('click', function() { submitExam(false, false, ''); });
+});
+</script>
+</body>
+</html>
